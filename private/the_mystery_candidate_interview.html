@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Mystery Candidate Interview — HRD 5W+1H Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --blue-600: #2563eb;
+      --blue-50: #eff6ff;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f8fafc;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --red-600: #dc2626;
+      --red-50: #fef2f2;
+      --purple-600: #7c3aed;
+      --purple-50: #f5f3ff;
+      --indigo-600: #4f46e5;
+      --indigo-50: #eef2ff;
+      --teal-600: #0d9488;
+      --teal-50: #f0fdfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--navy-900);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 14px 28px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #0f172a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    /* Timer & Roleplay Controls */
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy-900);
+      min-width: 56px;
+      text-align: center;
+    }
+
+    .timer-display.warning {
+      color: var(--red-600);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: var(--blue-600);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy-800);
+      border: 1px solid var(--slate-200);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+    }
+
+    .btn-secret {
+      background: var(--amber-50);
+      color: var(--amber-600);
+      border: 1px solid #fde68a;
+    }
+
+    .btn-secret:hover {
+      background: #fef3c7;
+    }
+
+    /* Candidate Selector Tabs */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 28px 48px;
+    }
+
+    .candidate-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .candidate-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .candidate-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-card {
+      background: var(--bg-card);
+      border: 2px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tab-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+    }
+
+    .tab-card.active {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+    }
+
+    .tab-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .tab-info p {
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-600);
+      white-space: nowrap;
+    }
+
+    .tab-card.completed .tab-badge {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid #a7f3d0;
+    }
+
+    /* Secret Candidate Persona Drawer */
+    .secret-banner {
+      background: linear-gradient(to right, #fffbeb, #fef3c7);
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .secret-banner.visible {
+      display: block;
+    }
+
+    .secret-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .secret-tag {
+      background: #d97706;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Compact CV Document Card */
+    .cv-paper {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 28px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      position: relative;
+    }
+
+    .cv-instruction-bar {
+      background: var(--blue-50);
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--navy-900);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      gap: 16px;
+    }
+
+    .cv-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+    }
+
+    .cv-role {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue-600);
+      margin-top: 2px;
+    }
+
+    .cv-contact {
+      text-align: right;
+      font-size: 12px;
+      color: var(--slate-500);
+      line-height: 1.6;
+    }
+
+    .cv-section {
+      margin-bottom: 18px;
+    }
+
+    .cv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-section-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      border-bottom: 1px solid var(--slate-200);
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    .cv-summary {
+      font-size: 13.5px;
+      color: var(--navy-800);
+    }
+
+    .exp-item {
+      margin-bottom: 14px;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .exp-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .exp-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .exp-list {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--navy-800);
+    }
+
+    .exp-list li {
+      margin-bottom: 5px;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    /* Interactive Clue Hotspots on CV */
+    .clue-spot {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 5px;
+      margin: 0 -2px;
+      background-color: #fef9c3;
+      border-bottom: 2px dashed #eab308;
+      transition: all 0.15s ease;
+      position: relative;
+      display: inline;
+    }
+
+    .clue-spot:hover {
+      background-color: #fde047;
+      color: #000;
+    }
+
+    .clue-spot.selected {
+      background-color: #dbeafe;
+      border-bottom: 2px solid var(--blue-600);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Solved State & 5W+1H Marking */
+    .clue-spot.solved {
+      background-color: #ecfdf5;
+      border-bottom: 2px solid var(--emerald-600);
+      padding-right: 6px;
+    }
+
+    .w5h1-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 5px;
+      vertical-align: middle;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .tag-WHY { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .tag-HOW { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+    .tag-WHEN { background: #f3e8ff; color: #6d28d9; border: 1px solid #d8b4fe; }
+    .tag-WHAT { background: #d1fae5; color: #047857; border: 1px solid #6ee7b7; }
+    .tag-WHO { background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; }
+    .tag-WHERE { background: #e0e7ff; color: #4338ca; border: 1px solid #a5b4fc; }
+
+    /* Right Panel: HRD Investigation Console */
+    .console-card {
+      background: var(--bg-card);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+      position: sticky;
+      top: 84px;
+    }
+
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .console-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* 5W+1H Radar Chips */
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .radar-item {
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--slate-100);
+      color: var(--slate-500);
+      border: 1px solid var(--slate-200);
+      transition: all 0.2s ease;
+    }
+
+    .radar-item.found {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border-color: #6ee7b7;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--slate-100);
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .empty-state h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      color: var(--slate-500);
+    }
+
+    /* Question Selection Area */
+    .clue-quote-box {
+      background: var(--slate-100);
+      border-left: 4px solid var(--blue-600);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+    }
+
+    .clue-quote-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      margin-bottom: 4px;
+    }
+
+    .clue-quote-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .question-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .q-option-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .q-option-btn:hover:not(:disabled) {
+      border-color: var(--blue-600);
+      background: var(--blue-50);
+    }
+
+    .q-option-btn.wrong {
+      border-color: #fca5a5;
+      background: var(--red-50);
+      opacity: 0.75;
+    }
+
+    .q-option-btn.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .q-en {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .q-id {
+      font-size: 12px;
+      color: var(--slate-500);
+      display: block;
+    }
+
+    .feedback-alert {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .feedback-alert.error {
+      display: block;
+      background: var(--red-50);
+      color: var(--red-600);
+      border: 1px solid #fecaca;
+    }
+
+    /* Revealed Result Box */
+    .reveal-box {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .dialogue-bubble {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .dialogue-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .dialogue-text {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--navy-900);
+    }
+
+    .hrd-note {
+      background: var(--amber-50);
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #92400e;
+    }
+
+    .hrd-note strong {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+      color: #b45309;
+    }
+
+    /* Solved Banner */
+    .solved-celebration {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .solved-celebration.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .solved-celebration h4 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .solved-celebration p {
+      font-size: 12.5px;
+      opacity: 0.95;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Roleplay Timer -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">5W1H</div>
+        <div class="brand-title">
+          <h1>The Mystery Candidate Interview</h1>
+          <p>Simulasi Investigasi CV (HRD Mr. Width vs Kandidat • Sesi 35 Menit)</p>
+        </div>
+      </div>
+
+      <div class="controls-group">
+        <div class="timer-box" title="Pengatur Waktu Wawancara (20 Menit / 35 Menit)">
+          <span style="font-size:12px;font-weight:700;color:#64748b;">⏱️ Sesi:</span>
+          <span id="timerDisplay" class="timer-display">20:00</span>
+          <button class="btn btn-sm btn-primary" id="timerToggleBtn" onclick="toggleTimer()">Mulai</button>
+          <button class="btn btn-sm btn-outline" onclick="setTimerPreset(20)">20m</button>
+          <button class="btn btn-sm btn-outline" onclick="setTimerPreset(35)">35m</button>
+        </div>
+
+        <button class="btn btn-secret" id="secretToggleBtn" onclick="toggleSecretDrawer()">
+          🕵️ Intip Rahasia Kandidat
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 4 Candidate Switcher Tabs -->
+    <div class="candidate-tabs" id="candidateTabs"></div>
+
+    <!-- Secret Roleplay Persona Drawer (For Candidate Actor) -->
+    <section class="secret-banner" id="secretDrawer">
+      <div class="secret-header">
+        <span class="secret-tag">🔒 Khusus Pemeran Kandidat (Tutup sebelum layar diberikan ke HRD)</span>
+        <button class="btn btn-sm btn-outline" onclick="toggleSecretDrawer()">Sembunyikan ✕</button>
+      </div>
+      <div id="secretContent" style="font-size:13.5px;color:#78350f;"></div>
+    </section>
+
+    <!-- Two-Column Interactive Workspace -->
+    <div class="workspace">
+      <!-- Left Column: Compact Interactive CV -->
+      <section class="cv-paper">
+        <div class="cv-instruction-bar">
+          <span>💡 Klik bagian CV yang disorot kuning untuk menanyakan 5W+1H!</span>
+          <button class="btn btn-sm btn-outline" onclick="resetCurrentCandidate()">Reset CV</button>
+        </div>
+        <div id="cvContainer"></div>
+      </section>
+
+      <!-- Right Column: HRD Investigation Console -->
+      <aside class="console-card">
+        <div class="console-header">
+          <h2>🔍 Konsol Investigasi HRD</h2>
+          <span class="progress-pill" id="progressPill">0/6 Terungkap</span>
+        </div>
+
+        <!-- 5W+1H Indicator Radar -->
+        <div class="radar-grid" id="radarGrid">
+          <div class="radar-item" data-type="WHAT">WHAT</div>
+          <div class="radar-item" data-type="WHY">WHY</div>
+          <div class="radar-item" data-type="WHEN">WHEN</div>
+          <div class="radar-item" data-type="WHERE">WHERE</div>
+          <div class="radar-item" data-type="WHO">WHO</div>
+          <div class="radar-item" data-type="HOW">HOW</div>
+        </div>
+
+        <div id="consoleBody"></div>
+
+        <div class="solved-celebration" id="solvedBanner">
+          <h4>🎉 Semua 5W+1H Berhasil Dikorek!</h4>
+          <p id="solvedSummaryText"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const CANDIDATES = [
+      {
+        id: "c1",
+        name: "Raka Pratama",
+        role: "Marketing Supervisor",
+        contact: "Jakarta • raka.p@email.com • 0812-8899-1122",
+        summary: "Profesional pemasaran berpengalaman 5 tahun dalam kampanye digital dan peluncuran produk ritel di berbagai perusahaan cepat tumbuh.",
+        secretTitle: "Kelemahan Tersembunyi: Sering Pindah Kerja karena Konflik dengan Atasan & Anti-Kritik",
+        secretBrief: "Anda sebenarnya sangat kompeten secara ide, tetapi selalu bertengkar dengan atasan saat strategi Anda dikritik atau direvisi. Anda pindah 3 kali dalam 2 tahun karena merasa manajer Anda 'tidak paham visi Anda'. Saat ditanya HRD, cobalah berkelit dengan alasan 'mencari tantangan baru' sampai HRD mendesak dengan pertanyaan spesifik!",
+        finalReveal: "Terungkap! Raka memiliki pola pindah kerja setiap 5–7 bulan akibat konflik dengan manajer dan menolak kritik KPI.",
+        experiences: [
+          {
+            title: "Marketing Supervisor — PT Bintang Ritel Nusantara",
+            dateId: "c1_q1",
+            dateText: "Jan 2025 – Jul 2025 (6 Bulan)",
+            bullets: [
+              {
+                id: "c1_q2",
+                text: "Memimpin peluncuran kampanye media sosial Q2 dengan anggaran Rp 450 juta.",
+                suffix: ""
+              },
+              {
+                id: "c1_q3",
+                text: "Menangani langsung persetujuan materi kreatif tanpa menunggu revisi manajemen.",
+                suffix: ""
+              }
+            ]
+          },
+          {
+            title: "Senior Marketing Executive — CV Kreasi Digital",
+            dateId: "c1_q4",
+            dateText: "Mei 2024 – Des 2024 (7 Bulan)",
+            bullets: [
+              {
+                id: "c1_q5",
+                text: "Mengelola tim kecil dan merombak total konsep branding perusahaan.",
+                suffix: ""
+              }
+            ]
+          }
+        ],
+        skills: [
+          { text: "Meta & Google Ads", clueId: null },
+          { text: "Brand Strategy", clueId: null },
+          { text: "Independent Decision Making", clueId: "c1_q6" }
+        ],
+        clues: {
+          c1_q1: {
+            type: "WHY",
+            snippet: "Jan 2025 – Jul 2025 (6 Bulan)",
+            options: [
+              {
+                en: "Why did you leave PT Bintang Ritel Nusantara after only 6 months?",
+                id: "Mengapa Anda keluar dari PT Bintang Ritel Nusantara setelah baru 6 bulan?",
+                correct: true
+              },
+              {
+                en: "Do you like working in a retail company?",
+                id: "Apakah Anda suka bekerja di perusahaan ritel?",
+                correct: false
+              },
+              {
+                en: "Is Jakarta far from your home?",
+                id: "Apakah Jakarta jauh dari rumah Anda?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Honestly, the management kept changing my campaign direction. I felt my creativity was restricted, so I decided to move on.\"",
+            hrdNote: "Pertanyaan WHY pada masa kerja singkat langsung membuka fakta bahwa ia keluar karena gesekan dengan manajemen."
+          },
+          c1_q2: {
+            type: "HOW",
+            snippet: "Memimpin peluncuran kampanye media sosial Q2 dengan anggaran Rp 450 juta.",
+            options: [
+              {
+                en: "How did you handle feedback from your director when the Q2 campaign results fluctuated?",
+                id: "Bagaimana cara Anda menangani masukan direktur saat hasil kampanye Q2 berfluktuasi?",
+                correct: true
+              },
+              {
+                en: "Did you spend all the Rp 450 million budget?",
+                id: "Apakah Anda menghabiskan seluruh anggaran Rp 450 juta tersebut?",
+                correct: false
+              },
+              {
+                en: "Was Rp 450 million a big budget for you?",
+                id: "Apakah Rp 450 juta merupakan anggaran besar bagi Anda?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Well, my director didn't really understand TikTok trends, so I argued that we shouldn't follow his old-school suggestions.\"",
+            hrdNote: "HOW menggali perilaku nyata (behavioral) saat menghadapi evaluasi atasan."
+          },
+          c1_q3: {
+            type: "WHAT",
+            snippet: "Menangani langsung persetujuan materi kreatif tanpa menunggu revisi manajemen.",
+            options: [
+              {
+                en: "What happened when you bypassed management approval for those creative materials?",
+                id: "Apa yang terjadi ketika Anda melewati persetujuan manajemen untuk materi kreatif tersebut?",
+                correct: true
+              },
+              {
+                en: "Can you design posters by yourself?",
+                id: "Bisakah Anda mendesain poster sendiri?",
+                correct: false
+              },
+              {
+                en: "Are creative materials important in marketing?",
+                id: "Apakah materi kreatif penting dalam pemasaran?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"The post went live faster, though my manager got upset because there was a pricing typo that hadn't been checked.\"",
+            hrdNote: "WHAT mengungkap dampak negatif dari kebiasaan kandidat yang tidak mau mengikuti prosedur persetujuan."
+          },
+          c1_q4: {
+            type: "WHEN",
+            snippet: "Mei 2024 – Des 2024 (7 Bulan)",
+            options: [
+              {
+                en: "When did you first realize that CV Kreasi Digital was no longer a fit for you?",
+                id: "Kapan Anda pertama kali menyadari bahwa CV Kreasi Digital tidak lagi cocok untuk Anda?",
+                correct: true
+              },
+              {
+                en: "Did you work there in 2024?",
+                id: "Apakah Anda bekerja di sana pada tahun 2024?",
+                correct: false
+              },
+              {
+                en: "Was December a busy month?",
+                id: "Apakah Desember bulan yang sibuk?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Right after my 3-month probation review, when my supervisor pointed out my communication style with senior leaders.\"",
+            hrdNote: "WHEN mengunci titik waktu konflik: tepat setelah evaluasi masa percobaan (probation)."
+          },
+          c1_q5: {
+            type: "WHO",
+            snippet: "Mengelola tim kecil dan merombak total konsep branding perusahaan.",
+            options: [
+              {
+                en: "Who approved the total rebranding concept before you launched it to clients?",
+                id: "Siapa yang menyetujui konsep perombakan branding total tersebut sebelum diluncurkan ke klien?",
+                correct: true
+              },
+              {
+                en: "Do you like branding projects?",
+                id: "Apakah Anda menyukai proyek branding?",
+                correct: false
+              },
+              {
+                en: "Is rebranding expensive?",
+                id: "Apakah rebranding itu mahal?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Actually, I pitched it straight to the client without looping in our Head of Marketing first.\"",
+            hrdNote: "WHO membongkar siapa pemangku keputusan sebenarnya—kandidat sering melangkahi atasannya."
+          },
+          c1_q6: {
+            type: "WHERE",
+            snippet: "Independent Decision Making",
+            options: [
+              {
+                en: "Where do you draw the line between independent decision-making and following company hierarchy?",
+                id: "Di mana Anda menarik batas antara mengambil keputusan mandiri dan mengikuti hierarki perusahaan?",
+                correct: true
+              },
+              {
+                en: "Did you learn this skill at university?",
+                id: "Apakah Anda mempelajari keahlian ini di universitas?",
+                correct: false
+              },
+              {
+                en: "Is decision making a good skill?",
+                id: "Apakah pengambilan keputusan keahlian yang bagus?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"If I believe my data is right, I usually just execute first and explain later—even if my boss disagrees.\"",
+            hrdNote: "WHERE menguji batas prinsip kerja kandidat dalam struktur organisasi."
+          }
+        }
+      },
+      {
+        id: "c2",
+        name: "Dimas Wijaya",
+        role: "IT Lead / Cloud Architect",
+        contact: "Bandung • dimas.dev@email.com • 0813-5544-7788",
+        summary: "IT Lead berpengalaman 6 tahun memimpin tim pengembangan aplikasi web dan infrastruktur cloud berskala nasional.",
+        secretTitle: "Kelemahan Tersembunyi: Gagap Teknis Cloud & Kubernetes (Hanya Mengandalkan Staf Junior)",
+        secretBrief: "Anda menulis 'AWS & Kubernetes Expert' di CV, padahal seluruh konfigurasi server dan deployment selama ini dikerjakan oleh 2 engineer junior di tim Anda. Anda hanya menghadiri rapat manajerial dan tidak bisa melakukan troubleshooting teknis jika server down. Cobalah menjawab secara abstrak/teoritis sampai HRD menanyakan detail teknis!",
+        finalReveal: "Terungkap! Dimas mencantumkan keahlian AWS & Kubernetes padahal tidak pernah menyentuh konfigurasi teknis secara langsung.",
+        experiences: [
+          {
+            title: "IT Lead — PT Solusi Awan Digital",
+            dateId: null,
+            dateText: "2022 – Sekarang",
+            bullets: [
+              {
+                id: "c2_q1",
+                text: "Bertanggung jawab penuh atas migrasi 15 aplikasi ke AWS & Kubernetes cluster.",
+                suffix: ""
+              },
+              {
+                id: "c2_q2",
+                text: "Menjaga uptime sistem sebesar 99.9% selama jam sibuk transaksi.",
+                suffix: ""
+              }
+            ]
+          },
+          {
+            title: "Senior Backend Developer — PT Teknologi Maju",
+            dateId: "c2_q3",
+            dateText: "2020 – 2022",
+            bullets: [
+              {
+                id: "c2_q4",
+                text: "Membangun arsitektur microservices di lokasi server on-premise.",
+                suffix: ""
+              }
+            ]
+          }
+        ],
+        skills: [
+          { text: "Project Management", clueId: null },
+          { text: "AWS & Kubernetes Expert", clueId: "c2_q5" },
+          { text: "Incident Troubleshooting", clueId: "c2_q6" }
+        ],
+        clues: {
+          c2_q1: {
+            type: "WHO",
+            snippet: "Bertanggung jawab penuh atas migrasi 15 aplikasi ke AWS & Kubernetes cluster.",
+            options: [
+              {
+                en: "Who specifically wrote the Kubernetes configuration files and executed the AWS migration?",
+                id: "Siapa secara spesifik yang menulis file konfigurasi Kubernetes dan mengeksekusi migrasi AWS?",
+                correct: true
+              },
+              {
+                en: "Were there 15 applications in total?",
+                id: "Apakah totalnya ada 15 aplikasi?",
+                correct: false
+              },
+              {
+                en: "Is AWS better than Google Cloud?",
+                id: "Apakah AWS lebih baik daripada Google Cloud?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Well, as a Lead, I oversaw the timeline, while my two DevOps juniors wrote the YAML files and ran the deployment.\"",
+            hrdNote: "WHO memisahkan antara 'mengawasi proyek' dengan 'mengerjakan teknis secara langsung'."
+          },
+          c2_q2: {
+            type: "WHAT",
+            snippet: "Menjaga uptime sistem sebesar 99.9% selama jam sibuk transaksi.",
+            options: [
+              {
+                en: "What exact commands or tools did you personally run during the last server outage?",
+                id: "Perintah atau alat apa tepatnya yang Anda jalankan sendiri saat server terakhir kali mati?",
+                correct: true
+              },
+              {
+                en: "Is 99.9% uptime a good number?",
+                id: "Apakah 99.9% uptime merupakan angka yang bagus?",
+                correct: false
+              },
+              {
+                en: "Do users complain when the server is down?",
+                id: "Apakah pengguna mengeluh saat server mati?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Honestly, I don't have SSH access to production. I usually call my senior engineer on WhatsApp to check the logs.\"",
+            hrdNote: "WHAT memaksa kandidat menyebutkan bukti teknis konkret, bukan sekadar angka pencapaian tim."
+          },
+          c2_q3: {
+            type: "WHEN",
+            snippet: "2020 – 2022 (Senior Backend Developer)",
+            options: [
+              {
+                en: "When was the last time you personally wrote production code or debugged a container?",
+                id: "Kapan terakhir kali Anda secara pribadi menulis kode produksi atau melakukan debugging container?",
+                correct: true
+              },
+              {
+                en: "Did you enjoy working from 2020 to 2022?",
+                id: "Apakah Anda senang bekerja dari 2020 hingga 2022?",
+                correct: false
+              },
+              {
+                en: "Was 2020 the pandemic year?",
+                id: "Apakah 2020 adalah tahun pandemi?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Probably back in early 2021. Since becoming a Lead, I haven't touched code or cloud consoles at all.\"",
+            hrdNote: "WHEN mengungkap bahwa kemampuan teknisnya sudah tidak diasah selama hampir 5 tahun."
+          },
+          c2_q4: {
+            type: "WHERE",
+            snippet: "Membangun arsitektur microservices di lokasi server on-premise.",
+            options: [
+              {
+                en: "Where did you gain your hands-on cloud experience if your previous role was purely on-premise?",
+                id: "Di mana Anda mendapatkan pengalaman cloud praktis jika peran sebelumnya murni on-premise?",
+                correct: true
+              },
+              {
+                en: "Was the server room cold?",
+                id: "Apakah ruang servernya dingin?",
+                correct: false
+              },
+              {
+                en: "Is Bandung a good city for IT?",
+                id: "Apakah Bandung kota yang bagus untuk IT?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Mostly from watching YouTube tutorials and reading slides prepared by my team.\"",
+            hrdNote: "WHERE membuktikan tidak ada pengalaman praktis nyata di balik klaim 'Expert' di CV."
+          },
+          c2_q5: {
+            type: "WHY",
+            snippet: "AWS & Kubernetes Expert",
+            options: [
+              {
+                en: "Why did you list 'AWS & Kubernetes Expert' on your CV if your juniors handled all configurations?",
+                id: "Mengapa Anda mencantumkan 'AWS & Kubernetes Expert' di CV jika staf junior yang menangani semua konfigurasi?",
+                correct: true
+              },
+              {
+                en: "Do you want to learn more about AWS?",
+                id: "Apakah Anda ingin belajar lebih banyak tentang AWS?",
+                correct: false
+              },
+              {
+                en: "Are cloud certifications expensive?",
+                id: "Apakah sertifikasi cloud itu mahal?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Because the job description asked for Kubernetes, so I thought supervising a Kubernetes team counted as expert level.\"",
+            hrdNote: "WHY mengonfrontasi ketidaksesuaian antara klaim CV dan fakta lapangan."
+          },
+          c2_q6: {
+            type: "HOW",
+            snippet: "Incident Troubleshooting",
+            options: [
+              {
+                en: "How do you troubleshoot a crashing Kubernetes pod if no junior engineers are available?",
+                id: "Bagaimana cara Anda mengatasi pod Kubernetes yang crash jika tidak ada engineer junior yang tersedia?",
+                correct: true
+              },
+              {
+                en: "Do incidents happen often?",
+                id: "Apakah insiden sering terjadi?",
+                correct: false
+              },
+              {
+                en: "Will you work overtime during an incident?",
+                id: "Apakah Anda bersedia lembur saat terjadi insiden?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"To be honest, I wouldn't know where to start without my team's documentation or escalating to a vendor.\"",
+            hrdNote: "HOW menguji kesiapan operasional nyata kandidat di hari pertama kerja."
+          }
+        }
+      },
+      {
+        id: "c3",
+        name: "Sinta Maharani",
+        role: "Finance & Accounting Manager",
+        contact: "Surabaya • sinta.fin@email.com • 0811-3322-9900",
+        summary: "Manajer Keuangan dan Akuntansi dengan rekam jejak penyusunan laporan pajak, arus kas, dan kepatuhan anggaran perusahaan manufaktur.",
+        secretTitle: "Kelemahan Tersembunyi: Jeda Menganggur 8 Bulan Setelah Resign Mendadak Akibat Temuan Audit",
+        secretBrief: "Anda mengundurkan diri mendadak pada April 2025 setelah audit internal menemukan selisih pencatatan kas kecil dan persetujuan invoice tanpa bukti lengkap di divisi Anda. Anda menganggur 8 bulan (Mei–Des 2025) karena kesulitan mendapat referensi dari perusahaan lama. Di CV, Anda menulis periode itu sebagai 'Self-Development'.",
+        finalReveal: "Terungkap! Sinta mengundurkan diri mendadak di tengah proses audit internal dan memiliki jeda 8 bulan tanpa referensi kerja.",
+        experiences: [
+          {
+            title: "Independent Financial Study & Break",
+            dateId: "c3_q1",
+            dateText: "Mei 2025 – Des 2025 (8 Bulan)",
+            bullets: [
+              {
+                id: "c3_q2",
+                text: "Mengambil waktu jeda profesional untuk mempelajari standar akuntansi terbaru.",
+                suffix: ""
+              }
+            ]
+          },
+          {
+            title: "Accounting Manager — PT Logam Jaya Abadi",
+            dateId: "c3_q3",
+            dateText: "2021 – Apr 2025",
+            bullets: [
+              {
+                id: "c3_q4",
+                text: "Mengelola tutup buku bulanan dan otorisasi pencairan dana operasional.",
+                suffix: ""
+              },
+              {
+                id: "c3_q5",
+                text: "Bekerja sama dengan tim auditor internal untuk peninjauan laporan tahunan.",
+                suffix: ""
+              }
+            ]
+          }
+        ],
+        skills: [
+          { text: "Tax Reporting (Brevet A/B)", clueId: null },
+          { text: "Cash Flow Control", clueId: "c3_q6" },
+          { text: "SAP FI/CO", clueId: null }
+        ],
+        clues: {
+          c3_q1: {
+            type: "WHAT",
+            snippet: "Mei 2025 – Des 2025 (8 Bulan)",
+            options: [
+              {
+                en: "What specifically were you doing during this 8-month employment gap from May to December 2025?",
+                id: "Apa tepatnya yang Anda lakukan selama jeda kerja 8 bulan dari Mei hingga Desember 2025 ini?",
+                correct: true
+              },
+              {
+                en: "Did you take a vacation in 2025?",
+                id: "Apakah Anda berlibur pada tahun 2025?",
+                correct: false
+              },
+              {
+                en: "Is 8 months a long time?",
+                id: "Apakah 8 bulan waktu yang lama?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"I was applying to several companies, but many asked for a reference letter from my previous CFO which I couldn't provide.\"",
+            hrdNote: "WHAT pada kekosongan tanggal (employment gap) langsung memancing pengakuan soal ketiadaan surat referensi."
+          },
+          c3_q2: {
+            type: "WHERE",
+            snippet: "Mengambil waktu jeda profesional untuk mempelajari standar akuntansi terbaru.",
+            options: [
+              {
+                en: "Where did you take those accounting courses, and do you have any certificates from that period?",
+                id: "Di mana Anda mengambil kursus akuntansi tersebut, dan apakah ada sertifikat dari periode itu?",
+                correct: true
+              },
+              {
+                en: "Do you like reading accounting books?",
+                id: "Apakah Anda suka membaca buku akuntansi?",
+                correct: false
+              },
+              {
+                en: "Are accounting standards difficult?",
+                id: "Apakah standar akuntansi itu sulit?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"There was no formal institution—I just read articles at home while waiting for interview calls.\"",
+            hrdNote: "WHERE membuktikan bahwa alasan 'studi mandiri' hanyalah pengisi kekosongan CV."
+          },
+          c3_q3: {
+            type: "WHEN",
+            snippet: "2021 – Apr 2025 (Accounting Manager)",
+            options: [
+              {
+                en: "When did you submit your resignation in April 2025—was it before or after the annual audit?",
+                id: "Kapan Anda mengajukan pengunduran diri pada April 2025—apakah sebelum atau sesudah audit tahunan?",
+                correct: true
+              },
+              {
+                en: "Did you join PT Logam Jaya Abadi in 2021?",
+                id: "Apakah Anda bergabung dengan PT Logam Jaya Abadi pada 2021?",
+                correct: false
+              },
+              {
+                en: "Is April the fourth month of the year?",
+                id: "Apakah April bulan keempat dalam setahun?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Right in the middle of the Q1 internal audit, before the final audit report was signed.\"",
+            hrdNote: "WHEN mengungkap waktu resign yang sangat mencurigakan: tepat di tengah proses audit."
+          },
+          c3_q4: {
+            type: "HOW",
+            snippet: "Mengelola tutup buku bulanan dan otorisasi pencairan dana operasional.",
+            options: [
+              {
+                en: "How did you verify supporting receipts before authorizing operational cash disbursements?",
+                id: "Bagaimana cara Anda memverifikasi bukti kuitansi pendukung sebelum mengotorisasi pencairan kas operasional?",
+                correct: true
+              },
+              {
+                en: "Do you use Excel for monthly closing?",
+                id: "Apakah Anda menggunakan Excel untuk tutup buku bulanan?",
+                correct: false
+              },
+              {
+                en: "Is monthly closing stressful?",
+                id: "Apakah tutup buku bulanan membuat stres?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Sometimes when operational teams were in a rush, I approved transfers first and let them submit receipts weeks later.\"",
+            hrdNote: "HOW membongkar kelemahan kontrol internal kandidat dalam prosedur pencairan dana."
+          },
+          c3_q5: {
+            type: "WHY",
+            snippet: "Bekerja sama dengan tim auditor internal untuk peninjauan laporan tahunan.",
+            options: [
+              {
+                en: "Why did you resign abruptly during the internal audit review instead of staying to resolve the findings?",
+                id: "Mengapa Anda mengundurkan diri mendadak saat peninjauan audit internal alih-alih bertahan menyelesaikan temuannya?",
+                correct: true
+              },
+              {
+                en: "Are internal auditors friendly?",
+                id: "Apakah auditor internal ramah?",
+                correct: false
+              },
+              {
+                en: "Do all companies have annual reports?",
+                id: "Apakah semua perusahaan memiliki laporan tahunan?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"The auditors found Rp 45 million in unverified petty cash receipts under my approval, and I panicked so I resigned immediately.\"",
+            hrdNote: "WHY mengungkap akar masalah sebenarnya di balik pengunduran diri mendadak."
+          },
+          c3_q6: {
+            type: "WHO",
+            snippet: "Cash Flow Control",
+            options: [
+              {
+                en: "Who can we contact at PT Logam Jaya Abadi to verify your cash flow control track record?",
+                id: "Siapa yang bisa kami hubungi di PT Logam Jaya Abadi untuk memverifikasi rekam jejak kontrol arus kas Anda?",
+                correct: true
+              },
+              {
+                en: "Is cash flow important for manufacturing?",
+                id: "Apakah arus kas penting untuk perusahaan manufaktur?",
+                correct: false
+              },
+              {
+                en: "Can you work in Surabaya?",
+                id: "Bisakah Anda bekerja di Surabaya?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"To be honest, HR and my former Finance Director refused to be listed as my references.\"",
+            hrdNote: "WHO mengonfirmasi validitas background check perusahaan sebelumnya."
+          }
+        }
+      },
+      {
+        id: "c4",
+        name: "Bima Santoso",
+        role: "Operations & Supply Chain Lead",
+        contact: "Karawang • bima.ops@email.com • 0815-7766-3344",
+        summary: "Pemimpin operasional rantai pasok dengan fokus pada efisiensi biaya logistik dan negosiasi vendor pabrik.",
+        secretTitle: "Kelemahan Tersembunyi: Mengklaim Prestasi Tim sebagai Jasa Pribadi & Menyebabkan Keterlambatan Produksi",
+        secretBrief: "Di CV, Anda menulis bahwa Anda 'berhasil memangkas biaya logistik 40% secara mandiri'. Faktanya, ide efisiensi itu berasal dari tim Procurement, sedangkan Anda justru mengganti vendor utama tanpa uji kualitas sehingga pabrik sempat berhenti produksi 4 hari karena bahan baku cacat. Jawablah seolah-olah Anda pahlawan tunggal!",
+        finalReveal: "Terungkap! Bima mengklaim keberhasilan tim sebagai prestasi pribadi dan menutupi insiden penghentian produksi 4 hari.",
+        experiences: [
+          {
+            title: "Supply Chain Lead — PT Manufaktur Presisi",
+            dateId: null,
+            dateText: "2022 – Sekarang",
+            bullets: [
+              {
+                id: "c4_q1",
+                text: "Secara mandiri memangkas biaya logistik dan vendor sebesar 40% dalam satu kuartal.",
+                suffix: ""
+              },
+              {
+                id: "c4_q2",
+                text: "Mengganti 5 vendor lama dengan pemasok baru berbiaya rendah di kawasan industri.",
+                suffix: ""
+              }
+            ]
+          },
+          {
+            title: "Logistics Coordinator — PT Karya Logistik",
+            dateId: "c4_q3",
+            dateText: "2019 – 2022",
+            bullets: [
+              {
+                id: "c4_q4",
+                text: "Mengatur jadwal pengiriman harian dan evaluasi performa gudang.",
+                suffix: ""
+              }
+            ]
+          }
+        ],
+        skills: [
+          { text: "Vendor Negotiation", clueId: "c4_q5" },
+          { text: "Cost Reduction", clueId: "c4_q6" },
+          { text: "Inventory Forecasting", clueId: null }
+        ],
+        clues: {
+          c4_q1: {
+            type: "WHO",
+            snippet: "Secara mandiri memangkas biaya logistik dan vendor sebesar 40% dalam satu kuartal.",
+            options: [
+              {
+                en: "Who else from Procurement or Finance was involved in designing that 40% cost-reduction model?",
+                id: "Siapa lagi dari tim Procurement atau Finance yang terlibat merancang model pemangkasan biaya 40% tersebut?",
+                correct: true
+              },
+              {
+                en: "Is 40% a big reduction?",
+                id: "Apakah 40% merupakan pemangkasan yang besar?",
+                correct: false
+              },
+              {
+                en: "Do you like saving money for the company?",
+                id: "Apakah Anda suka menghemat uang perusahaan?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Well, the Procurement analyst actually built the cost calculation sheet, I just signed off on the vendor switch.\"",
+            hrdNote: "WHO membongkar kebiasaan kandidat mengklaim kerja tim sebagai prestasi tunggal ('secara mandiri')."
+          },
+          c4_q2: {
+            type: "WHAT",
+            snippet: "Mengganti 5 vendor lama dengan pemasok baru berbiaya rendah di kawasan industri.",
+            options: [
+              {
+                en: "What operational side effects happened after you switched to those 5 low-cost vendors?",
+                id: "Efek samping operasional apa yang terjadi setelah Anda beralih ke 5 pemasok berbiaya rendah tersebut?",
+                correct: true
+              },
+              {
+                en: "Were the 5 vendors located in Karawang?",
+                id: "Apakah ke-5 vendor tersebut berlokasi di Karawang?",
+                correct: false
+              },
+              {
+                en: "Are cheap vendors always better?",
+                id: "Apakah vendor murah selalu lebih baik?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Two of the new vendors delivered defective raw materials, which halted our assembly line for 4 days.\"",
+            hrdNote: "WHAT menggali konsekuensi tersembunyi di balik angka penghematan biaya yang tampak indah di CV."
+          },
+          c4_q3: {
+            type: "WHEN",
+            snippet: "2019 – 2022 (Logistics Coordinator)",
+            options: [
+              {
+                en: "When did you conduct quality audits on new suppliers before signing contracts?",
+                id: "Kapan Anda melakukan audit kualitas pada pemasok baru sebelum menandatangani kontrak?",
+                correct: true
+              },
+              {
+                en: "Did you work at PT Karya Logistik for 3 years?",
+                id: "Apakah Anda bekerja di PT Karya Logistik selama 3 tahun?",
+                correct: false
+              },
+              {
+                en: "Was logistics busy in 2021?",
+                id: "Apakah bidang logistik sibuk pada 2021?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Honestly, because I wanted to hit the Q3 cost-saving target fast, I skipped the pre-contract quality audit.\"",
+            hrdNote: "WHEN mengungkap bahwa kandidat memotong tahapan verifikasi kualitas demi mengejar target cepat."
+          },
+          c4_q4: {
+            type: "WHERE",
+            snippet: "Mengatur jadwal pengiriman harian dan evaluasi performa gudang.",
+            options: [
+              {
+                en: "Where did the biggest bottleneck occur when your new low-cost vendors missed their delivery schedules?",
+                id: "Di mana hambatan terbesar terjadi ketika vendor murah baru Anda melewatkan jadwal pengiriman?",
+                correct: true
+              },
+              {
+                en: "Is the warehouse clean and large?",
+                id: "Apakah gudangnya bersih dan luas?",
+                correct: false
+              },
+              {
+                en: "Do trucks arrive every day?",
+                id: "Apakah truk datang setiap hari?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"At the main Karawang plant receiving dock—we had to pay emergency air-freight fees to cover the shortage.\"",
+            hrdNote: "WHERE menunjukkan lokasi kerugian nyata akibat keputusan tergesa-gesa kandidat."
+          },
+          c4_q5: {
+            type: "HOW",
+            snippet: "Vendor Negotiation",
+            options: [
+              {
+                en: "How did you handle accountability with the factory manager after the 4-day production halt?",
+                id: "Bagaimana cara Anda mempertanggungjawabkan insiden penghentian produksi 4 hari kepada manajer pabrik?",
+                correct: true
+              },
+              {
+                en: "Do you negotiate in Indonesian or English?",
+                id: "Apakah Anda bernegosiasi dalam bahasa Indonesia atau Inggris?",
+                correct: false
+              },
+              {
+                en: "Is negotiation a hard skill?",
+                id: "Apakah negosiasi keahlian yang sulit?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"I blamed the Quality Control team for not inspecting the goods fast enough upon arrival.\"",
+            hrdNote: "HOW memperlihatkan karakter kepemimpinan kandidat yang melempar kesalahan ke departemen lain."
+          },
+          c4_q6: {
+            type: "WHY",
+            snippet: "Cost Reduction",
+            options: [
+              {
+                en: "Why didn't you mention the emergency freight costs when calculating your 40% cost reduction?",
+                id: "Mengapa Anda tidak memasukkan biaya pengiriman darurat saat menghitung pemangkasan biaya 40% Anda?",
+                correct: true
+              },
+              {
+                en: "Do companies like cost reduction?",
+                id: "Apakah perusahaan menyukai pengurangan biaya?",
+                correct: false
+              },
+              {
+                en: "Is supply chain an important division?",
+                id: "Apakah rantai pasok divisi yang penting?",
+                correct: false
+              }
+            ],
+            candidateReply: "\"Because emergency freight was billed under a different budget code, so my vendor sheet still looked like a 40% win.\"",
+            hrdNote: "WHY membongkar manipulasi pelaporan metrik keberhasilan di CV."
+          }
+        }
+      }
+    ];
+
+    // App State
+    let currentIdx = 0;
+    let selectedClueId = null;
+    const solvedMap = {
+      c1: new Set(),
+      c2: new Set(),
+      c3: new Set(),
+      c4: new Set()
+    };
+
+    // Timer State
+    let timerSeconds = 20 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const el = document.getElementById('timerDisplay');
+      el.textContent = formatTime(timerSeconds);
+      if (timerSeconds <= 180) {
+        el.classList.add('warning');
+      } else {
+        el.classList.remove('warning');
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerToggleBtn');
+      if (isTimerRunning) {
+        clearInterval(timerInterval);
+        isTimerRunning = false;
+        btn.textContent = 'Lanjut';
+      } else {
+        isTimerRunning = true;
+        btn.textContent = 'Jeda';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            btn.textContent = 'Selesai';
+          }
+        }, 1000);
+      }
+    }
+
+    function setTimerPreset(minutes) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      document.getElementById('timerToggleBtn').textContent = 'Mulai';
+      timerSeconds = minutes * 60;
+      updateTimerUI();
+    }
+
+    function toggleSecretDrawer() {
+      const drawer = document.getElementById('secretDrawer');
+      drawer.classList.toggle('visible');
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById('candidateTabs');
+      tabsContainer.innerHTML = CANDIDATES.map((cand, idx) => {
+        const count = solvedMap[cand.id].size;
+        const isDone = count === 6;
+        return `
+          <button class="tab-card ${idx === currentIdx ? 'active' : ''} ${isDone ? 'completed' : ''}" onclick="switchCandidate(${idx})">
+            <div class="tab-info">
+              <h3>${cand.name}</h3>
+              <p>${cand.role}</p>
+            </div>
+            <span class="tab-badge">${isDone ? '✓ 6/6 Terbongkar' : `${count}/6 5W+1H`}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchCandidate(idx) {
+      currentIdx = idx;
+      selectedClueId = null;
+      renderAll();
+    }
+
+    function resetCurrentCandidate() {
+      const cand = CANDIDATES[currentIdx];
+      solvedMap[cand.id].clear();
+      selectedClueId = null;
+      renderAll();
+    }
+
+    function wrapClueText(cand, clueId, text) {
+      if (!clueId) return text;
+      const clue = cand.clues[clueId];
+      const isSolved = solvedMap[cand.id].has(clueId);
+      const isSelected = selectedClueId === clueId;
+
+      const badgeHtml = isSolved
+        ? `<span class="w5h1-tag tag-${clue.type}">✓ ${clue.type}</span>`
+        : '';
+
+      return `<span class="clue-spot ${isSolved ? 'solved' : ''} ${isSelected ? 'selected' : ''}" onclick="selectClue('${clueId}')">${text}${badgeHtml}</span>`;
+    }
+
+    function renderCV() {
+      const cand = CANDIDATES[currentIdx];
+      const cvEl = document.getElementById('cvContainer');
+
+      const expHtml = cand.experiences.map(exp => {
+        const dateRendered = wrapClueText(cand, exp.dateId, exp.dateText);
+        const bulletsRendered = exp.bullets.map(b => {
+          return `<li>${wrapClueText(cand, b.id, b.text)}${b.suffix}</li>`;
+        }).join('');
+
+        return `
+          <div class="exp-item">
+            <div class="exp-top">
+              <span class="exp-title">${exp.title}</span>
+              <span class="exp-date">${dateRendered}</span>
+            </div>
+            <ul class="exp-list">${bulletsRendered}</ul>
+          </div>
+        `;
+      }).join('');
+
+      const skillsHtml = cand.skills.map(sk => {
+        return `<span class="skill-pill">${wrapClueText(cand, sk.clueId, sk.text)}</span>`;
+      }).join('');
+
+      cvEl.innerHTML = `
+        <div class="cv-header">
+          <div>
+            <div class="cv-name">${cand.name}</div>
+            <div class="cv-role">${cand.role}</div>
+          </div>
+          <div class="cv-contact">${cand.contact}</div>
+        </div>
+
+        <div class="cv-section">
+          <div class="cv-section-title">Ringkasan Profesional</div>
+          <p class="cv-summary">${cand.summary}</p>
+        </div>
+
+        <div class="cv-section">
+          <div class="cv-section-title">Pengalaman Kerja & Riwayat</div>
+          ${expHtml}
+        </div>
+
+        <div class="cv-section">
+          <div class="cv-section-title">Keahlian Utama</div>
+          <div class="skills-wrap">${skillsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderSecret() {
+      const cand = CANDIDATES[currentIdx];
+      document.getElementById('secretContent').innerHTML = `
+        <p style="font-weight:800;margin-bottom:4px;font-size:14px;">${cand.secretTitle}</p>
+        <p style="line-height:1.55;">${cand.secretBrief}</p>
+      `;
+    }
+
+    function renderRadar() {
+      const cand = CANDIDATES[currentIdx];
+      const solvedTypes = new Set();
+      solvedMap[cand.id].forEach(clueId => {
+        solvedTypes.add(cand.clues[clueId].type);
+      });
+
+      document.querySelectorAll('#radarGrid .radar-item').forEach(el => {
+        const type = el.getAttribute('data-type');
+        if (solvedTypes.has(type)) {
+          el.classList.add('found');
+          el.textContent = `✓ ${type}`;
+        } else {
+          el.classList.remove('found');
+          el.textContent = type;
+        }
+      });
+
+      const count = solvedMap[cand.id].size;
+      document.getElementById('progressPill').textContent = `${count}/6 Terungkap`;
+
+      const solvedBanner = document.getElementById('solvedBanner');
+      if (count === 6) {
+        solvedBanner.classList.add('visible');
+        document.getElementById('solvedSummaryText').textContent = cand.finalReveal;
+      } else {
+        solvedBanner.classList.remove('visible');
+      }
+    }
+
+    function selectClue(clueId) {
+      selectedClueId = clueId;
+      renderCV();
+      renderConsole();
+    }
+
+    function handleAnswer(clueId, optionIndex) {
+      const cand = CANDIDATES[currentIdx];
+      const clue = cand.clues[clueId];
+      const chosen = clue.options[optionIndex];
+      const alertBox = document.getElementById('feedbackAlert');
+
+      if (chosen.correct) {
+        solvedMap[cand.id].add(clueId);
+        renderAll();
+      } else {
+        const btns = document.querySelectorAll('.q-option-btn');
+        btns[optionIndex].classList.add('wrong');
+        btns[optionIndex].disabled = true;
+        alertBox.textContent = "⚠️ Pertanyaan ini terlalu tertutup (Yes/No) atau kurang tajam menggali 5W+1H. Pilih pertanyaan investigatif yang lebih spesifik!";
+        alertBox.classList.add('error');
+      }
+    }
+
+    function renderConsole() {
+      const cand = CANDIDATES[currentIdx];
+      const body = document.getElementById('consoleBody');
+
+      if (!selectedClueId) {
+        body.innerHTML = `
+          <div class="empty-state">
+            <h3>Pilih Petunjuk di CV Kandidat</h3>
+            <p>Klik salah satu kalimat yang ditandai kuning pada CV di sebelah kiri untuk memilih senjata pertanyaan <strong>5W + 1H</strong> yang paling tajam.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const clue = cand.clues[selectedClueId];
+      const isSolved = solvedMap[cand.id].has(selectedClueId);
+
+      const optionsHtml = clue.options.map((opt, idx) => {
+        const btnClass = isSolved && opt.correct ? 'q-option-btn correct' : 'q-option-btn';
+        return `
+          <button class="${btnClass}" ${isSolved ? 'disabled' : ''} onclick="handleAnswer('${selectedClueId}', ${idx})">
+            <span class="q-en">${opt.en}</span>
+            <span class="q-id">${opt.id}</span>
+          </button>
+        `;
+      }).join('');
+
+      const revealHtml = isSolved ? `
+        <div class="reveal-box">
+          <div style="margin-bottom:10px;">
+            <span class="w5h1-tag tag-${clue.type}" style="margin-left:0;font-size:11.5px;padding:3px 8px;">
+              ✓ Terdeteksi: Pertanyaan ${clue.type}
+            </span>
+          </div>
+          <div class="dialogue-bubble">
+            <div class="dialogue-label">💬 Jawaban Kandidat (Saat Terdesak):</div>
+            <div class="dialogue-text">${clue.candidateReply}</div>
+          </div>
+          <div class="hrd-note">
+            <strong>🔎 Analisis Investigasi HRD:</strong>
+            ${clue.hrdNote}
+          </div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div class="clue-quote-box">
+          <div class="clue-quote-label">Fokus Bagian CV yang Diselidiki:</div>
+          <div class="clue-quote-text">"${clue.snippet}"</div>
+        </div>
+
+        <p style="font-size:12.5px;font-weight:700;color:#475569;margin-bottom:10px;">
+          ${isSolved ? 'Pertanyaan 5W+1H yang berhasil digunakan:' : 'Pilih pertanyaan 5W+1H paling tajam untuk diajukan:'}
+        </p>
+
+        <div id="feedbackAlert" class="feedback-alert"></div>
+
+        <div class="question-options">
+          ${optionsHtml}
+        </div>
+
+        ${revealHtml}
+      `;
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderSecret();
+      renderCV();
+      renderRadar();
+      renderConsole();
+    }
+
+    // Initialize
+    renderAll();
+    updateTimerUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Recommendation Pitch — Flip Cards</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --amber: #b45309;
+      --rose: #be123c;
+      --border: #e2e8f0;
+      --shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 20px 48px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      padding: 20px 24px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .title-group h1 {
+      font-size: 1.4rem;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
+    }
+
+    .title-group p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-display {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .timer-display.warning {
+      color: var(--rose);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    /* 3D Flip Card */
+    .flip-card {
+      background: transparent;
+      height: 520px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Card Front (Closed / Mystery) */
+    .flip-card-front {
+      background: linear-gradient(145deg, #0f766e 0%, #134e4a 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .card-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .mystery-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    .flip-card-front h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .flip-card-front p {
+      font-size: 0.88rem;
+      color: #ccfbf1;
+      max-width: 210px;
+      line-height: 1.45;
+    }
+
+    .tap-hint {
+      margin-top: 28px;
+      font-size: 0.8rem;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 7px 14px;
+      border-radius: 8px;
+      color: #f0fdfa;
+    }
+
+    /* Card Back (Interview Summary) */
+    .flip-card-back {
+      background: var(--surface);
+      color: var(--ink);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      cursor: default;
+    }
+
+    .back-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .verdict-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .verdict-hire {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .verdict-reject {
+      background: #ffe4e6;
+      color: #9f1239;
+    }
+
+    .verdict-conditional {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .back-header h3 {
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+
+    .back-header .role {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .back-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+    }
+
+    .point-block h4 {
+      font-size: 0.8rem;
+      color: var(--teal-dark);
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+
+    .point-block ul {
+      padding-left: 16px;
+      color: #334155;
+    }
+
+    .point-block li {
+      margin-bottom: 3px;
+    }
+
+    .back-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Modal Pitching Mode */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      max-width: 680px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-top h2 {
+      font-size: 1.45rem;
+      margin-top: 4px;
+    }
+
+    .modal-top .role {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .modal-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .modal-section {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .modal-section h4 {
+      color: var(--teal-dark);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-section ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #334155;
+    }
+
+    .modal-section li {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Candidate Recommendation Pitch</h1>
+        <p>Pilih 1 kartu tertutup, balik untuk membaca catatan interview, lalu pitching 3 menit ke Manager.</p>
+      </div>
+
+      <div class="controls">
+        <div class="timer-box">
+          <span>⏱️ Pitch Timer:</span>
+          <span id="timerDisplay" class="timer-display">03:00</span>
+          <button class="btn-primary btn-sm" id="startTimerBtn">Mulai</button>
+          <button class="btn-secondary btn-sm" id="resetTimerBtn">Reset</button>
+        </div>
+        <button class="btn-secondary" id="shuffleBtn">🔀 Acak Posisi Kartu</button>
+        <button class="btn-secondary" id="closeAllBtn">🔄 Tutup Semua</button>
+      </div>
+    </header>
+
+    <main class="cards-grid" id="cardsGrid"></main>
+  </div>
+
+  <!-- Pitching Focus Modal -->
+  <div class="modal-overlay" id="pitchModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span id="modalVerdict" class="verdict-pill"></span>
+          <h2 id="modalName"></h2>
+          <div id="modalRole" class="role"></div>
+        </div>
+        <button class="btn-secondary" id="closeModalBtn">✕ Tutup</button>
+      </div>
+      <div class="modal-grid" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const candidatesData = [
+      {
+        id: 1,
+        name: "Nadia Kusuma",
+        role: "Digital Marketing Lead",
+        verdict: "HIRE / RECOMMENDED",
+        verdictClass: "verdict-hire",
+        who: [
+          "Nadia Kusuma (29 tahun), S1 Ilmu Komunikasi, 6 tahun pengalaman di agensi & e-commerce.",
+          "Terakhir menjabat Senior Performance Marketer di PT Retailindo Digital (memimpin 4 staf)."
+        ],
+        what: [
+          "Strengths: Menaikkan ROAS sebesar 45% dalam 6 bulan; mahir Meta Ads, GA4, & analisis budget.",
+          "Weaknesses: Minim pengalaman kampanye offline/B2B event; cenderung terlalu perfeksionis."
+        ],
+        why: [
+          "HIRE: Keahlian analitis dan skalabilitas iklannya sangat dibutuhkan untuk target akuisisi Q1–Q2.",
+          "Kelemahan di sisi offline bisa ditutup oleh tim internal yang sudah berjalan."
+        ],
+        how: [
+          "Kirimkan Offering Letter minggu ini sesuai ekspektasi gaji (masih masuk batas budget).",
+          "Jadwalkan onboarding pada awal bulan depan."
+        ]
+      },
+      {
+        id: 2,
+        name: "Dimas Prasetyo",
+        role: "Senior Backend Engineer",
+        verdict: "REJECT / NOT RECOMMENDED",
+        verdictClass: "verdict-reject",
+        who: [
+          "Dimas Prasetyo (32 tahun), Teknik Informatika, 8 tahun pengalaman Software Developer di fintech.",
+          "Melamar untuk memimpin migrasi arsitektur cloud dan sistem pembayaran."
+        ],
+        what: [
+          "Strengths: Sangat kuat di Golang & Python; skor tes live coding mencapai 88/100.",
+          "Weaknesses: Job-hopper (4 perusahaan dalam 3 tahun); sering konflik dengan PM & menolak dokumentasi tim."
+        ],
+        why: [
+          "REJECT: Kemampuan teknis tinggi tidak sebanding dengan risiko budaya kerja (solo player).",
+          "Berpotensi menghambat kolaborasi lintas divisi saat fase transisi sistem besar."
+        ],
+        how: [
+          "Kirimkan email penolakan secara profesional maksimal besok sore.",
+          "Lanjutkan proses wawancara dengan kandidat cadangan urutan kedua (shortlist #2)."
+        ]
+      },
+      {
+        id: 3,
+        name: "Clarissa Wijaya",
+        role: "Finance & Accounting Supervisor",
+        verdict: "HIRE WITH CONDITION",
+        verdictClass: "verdict-conditional",
+        who: [
+          "Clarissa Wijaya (31 tahun), S1 Akuntansi (Brevet A & B), 7 tahun di manufaktur & distribusi.",
+          "Terakhir menjabat Senior Tax & Audit Officer di PT Logistik Nusantara."
+        ],
+        what: [
+          "Strengths: Sangat teliti dalam pajak, audit internal, dan menekan selisih stok hingga 0,2%.",
+          "Weaknesses: Belum pernah memimpin tim formal; terbiasa ERP lawas (belum familiar cloud accounting)."
+        ],
+        why: [
+          "HIRE (Bersyarat): Integritas dan ketelitian pajaknya sangat kuat untuk merapikan pembukuan.",
+          "Risiko manajerial dimitigasi dengan masa probation 3 bulan dan KPI kepemimpinan terukur."
+        ],
+        how: [
+          "Jadwalkan Final User Interview (30 menit) bersama General Manager.",
+          "Uji kecocokan gaya komunikasi dan kesiapan memimpin 5 staf finance."
+        ]
+      },
+      {
+        id: 4,
+        name: "Bayu Setiawan",
+        role: "Area Sales Manager",
+        verdict: "REJECT / RED FLAG",
+        verdictClass: "verdict-reject",
+        who: [
+          "Bayu Setiawan (35 tahun), 10 tahun pengalaman sales FMCG wilayah Jawa Barat & Jabodetabek.",
+          "Mengklaim di CV melampaui target penjualan tahunan sebesar 130%."
+        ],
+        what: [
+          "Strengths: Jaringan distributor luas di Jawa Barat; komunikasi & negosiasi sangat persuasif.",
+          "Weaknesses: Terbukti melakukan channel stuffing (menumpuk barang di distributor yang berujung retur besar)."
+        ],
+        why: [
+          "REJECT: Angka penjualan 130% bersifat semu dan melanggar prinsip pertumbuhan sehat.",
+          "Berisiko merusak arus kas dan kesehatan stok perusahaan dalam jangka panjang."
+        ],
+        how: [
+          "Arsipkan profil kandidat di sistem rekrutmen dengan catatan hasil verifikasi.",
+          "Buka kembali sourcing kandidat dari industri sejenis dengan rekam jejak organik."
+        ]
+      }
+    ];
+
+    let currentDeck = [...candidatesData];
+    const cardsGrid = document.getElementById("cardsGrid");
+
+    function renderCards() {
+      cardsGrid.innerHTML = "";
+      currentDeck.forEach((candidate, index) => {
+        const card = document.createElement("div");
+        card.className = "flip-card";
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <span class="card-badge">Mystery File #0${index + 1}</span>
+              <div class="mystery-icon">🗂️</div>
+              <h2>Candidate #${index + 1}</h2>
+              <p>Hasil catatan wawancara HRD tersimpan di balik kartu ini.</p>
+              <div class="tap-hint">Klik kartu untuk membuka</div>
+            </div>
+
+            <div class="flip-card-back">
+              <div class="back-header">
+                <span class="verdict-pill ${candidate.verdictClass}">${candidate.verdict}</span>
+                <h3>${candidate.name}</h3>
+                <div class="role">${candidate.role}</div>
+              </div>
+              <div class="back-body">
+                <div class="point-block">
+                  <h4>1. Who is the candidate?</h4>
+                  <ul>${candidate.who.map(item => `<li>${item}</li>`).join("")}</ul>
+                </div>
+                <div class="point-block">
+                  <h4>2. What are strengths & weaknesses?</h4>
+                  <ul>${candidate.what.map(item => `<li>${item}</li>`).join("")}</ul>
+                </div>
+                <div class="point-block">
+                  <h4>3. Why hire or reject?</h4>
+                  <ul>${candidate.why.map(item => `<li>${item}</li>`).join("")}</ul>
+                </div>
+                <div class="point-block">
+                  <h4>4. How is the next step?</h4>
+                  <ul>${candidate.how.map(item => `<li>${item}</li>`).join("")}</ul>
+                </div>
+              </div>
+              <div class="back-footer">
+                <button class="btn-secondary btn-sm flip-back-btn">↩ Tutup Kartu</button>
+                <button class="btn-primary btn-sm zoom-btn">🔍 Mode Pitching</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Flip open when clicking front
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("button")) return;
+          if (!card.classList.contains("flipped")) {
+            card.classList.add("flipped");
+          }
+        });
+
+        // Flip back button
+        card.querySelector(".flip-back-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          card.classList.remove("flipped");
+        });
+
+        // Open Pitch Modal
+        card.querySelector(".zoom-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openPitchModal(candidate);
+        });
+
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // Modal Logic
+    const pitchModal = document.getElementById("pitchModal");
+    function openPitchModal(c) {
+      const verdictEl = document.getElementById("modalVerdict");
+      verdictEl.textContent = c.verdict;
+      verdictEl.className = `verdict-pill ${c.verdictClass}`;
+      document.getElementById("modalName").textContent = c.name;
+      document.getElementById("modalRole").textContent = c.role;
+
+      document.getElementById("modalBody").innerHTML = `
+        <div class="modal-section">
+          <h4>1. Who is the candidate?</h4>
+          <ul>${c.who.map(i => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h4>2. What are strengths & weaknesses?</h4>
+          <ul>${c.what.map(i => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h4>3. Why hire or reject?</h4>
+          <ul>${c.why.map(i => `<li>${i}</li>`).join("")}</ul>
+        </div>
+        <div class="modal-section">
+          <h4>4. How is the next step?</h4>
+          <ul>${c.how.map(i => `<li>${i}</li>`).join("")}</ul>
+        </div>
+      `;
+      pitchModal.classList.add("active");
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      pitchModal.classList.remove("active");
+    });
+
+    pitchModal.addEventListener("click", (e) => {
+      if (e.target === pitchModal) pitchModal.classList.remove("active");
+    });
+
+    // Shuffle & Close All
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      for (let i = currentDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentDeck[i], currentDeck[j]] = [currentDeck[j], currentDeck[i]];
+      }
+      renderCards();
+    });
+
+    document.getElementById("closeAllBtn").addEventListener("click", () => {
+      document.querySelectorAll(".flip-card").forEach(c => c.classList.remove("flipped"));
+    });
+
+    // 3-Minute Timer Logic
+    let totalSeconds = 180;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById("timerDisplay");
+    const startTimerBtn = document.getElementById("startTimerBtn");
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(totalSeconds / 60)).padStart(2, "0");
+      const secs = String(totalSeconds % 60).padStart(2, "0");
+      timerDisplay.textContent = `${mins}:${secs}`;
+      timerDisplay.classList.toggle("warning", totalSeconds <= 30);
+    }
+
+    startTimerBtn.addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        startTimerBtn.textContent = "Lanjut";
+      } else {
+        startTimerBtn.textContent = "Jeda";
+        timerInterval = setInterval(() => {
+          if (totalSeconds > 0) {
+            totalSeconds--;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            startTimerBtn.textContent = "Selesai";
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      totalSeconds = 180;
+      startTimerBtn.textContent = "Mulai";
+      updateTimerUI();
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>
