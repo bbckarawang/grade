@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5W+1H Pronunciation & HR Interview Studio | Mr. Width</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            coffee: {
+              50: '#fdf8f6',
+              100: '#f2e8e5',
+              200: '#eaddd7',
+              300: '#e0cec7',
+              400: '#d2bab0',
+              500: '#bfa094',
+              600: '#a18072',
+              700: '#846358',
+              800: '#43302b',
+              900: '#2c1e1a',
+            },
+            amber: {
+              500: '#d97706',
+              600: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-coffee-50 text-coffee-900 min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-coffee-900">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-coffee-900 text-coffee-50 sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-inner">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold block">Session 05 • Interactive Drill</span>
+          <h1 class="font-display font-bold text-lg sm:text-xl leading-tight">Mr. Width's 5W+1H Pronunciation Studio</h1>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex bg-coffee-800 p-1 rounded-xl border border-coffee-700 w-full sm:w-auto justify-between sm:justify-start">
+        <button onclick="switchTab('guide')" id="tab-guide" class="tab-btn active flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-500 text-white shadow">
+          <i class="fa-solid fa-mouth mr-1.5"></i> 1. /w/ vs /h/ Guide
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-coffee-200 hover:text-white">
+          <i class="fa-solid fa-ear-listen mr-1.5"></i> 2. Listen Quiz
+        </button>
+        <button onclick="switchTab('drill')" id="tab-drill" class="tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-coffee-200 hover:text-white">
+          <i class="fa-solid fa-microphone-lines mr-1.5"></i> 3. HR Voice Drill
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Message Box (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-coffee-900 text-white px-5 py-3.5 rounded-xl shadow-xl border border-coffee-700 flex items-center gap-3 max-w-sm">
+      <i id="toast-icon" class="fa-solid fa-circle-info text-amber-400 text-lg"></i>
+      <p id="toast-msg" class="text-sm font-medium leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: ARTICULATION GUIDE (/w/ vs /h/ SOUND)          -->
+    <!-- ========================================================= -->
+    <section id="section-guide" class="space-y-8">
+      <!-- Intro Banner -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-coffee-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+            <i class="fa-solid fa-lightbulb"></i> Kenapa Sering Tertukar?
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-coffee-900">
+            Menaklukkan Bunyi <span class="text-amber-600">/w/</span> vs. <span class="text-teal-700">/h/</span>
+          </h2>
+          <p class="text-coffee-700 text-sm sm:text-base leading-relaxed">
+            Jebakan klasik pada 5W+1H adalah kata <strong>"Who"</strong>. Meski diawali huruf <strong>W</strong>, huruf W-nya <em>silent</em> (tidak dibaca), sehingga berbunyi <strong>/huː/</strong> (seperti meniup lembut). Sementara <strong>What, Where, When, Why</strong> wajib membulatkan bibir terlebih dahulu!
+          </p>
+        </div>
+        <div class="bg-coffee-100 p-4 rounded-xl border border-coffee-200 w-full md:w-auto shrink-0">
+          <p class="text-xs font-bold uppercase tracking-wider text-coffee-700 mb-2">Voice Accent Selector</p>
+          <select id="voice-select" class="w-full bg-white border border-coffee-300 text-coffee-900 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <option value="">Default English Voice</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Two-Column Comparison: /w/ vs /h/ -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Column 1: The /w/ Sound -->
+        <div class="bg-white rounded-2xl border-2 border-amber-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-amber-50 p-6 border-b border-amber-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-amber-500 text-white font-display font-bold text-sm">GROUP 1: /w/ SOUND</span>
+              <span class="text-2xl" title="Rounded Lips">😗💨</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-coffee-900">What • Where • When • Why</h3>
+            <div class="mt-3 p-3.5 bg-white rounded-xl border border-amber-200 flex items-start gap-3">
+              <i class="fa-solid fa-lips text-amber-600 mt-1"></i>
+              <p class="text-xs sm:text-sm text-coffee-800">
+                <strong>Posisi Mulut:</strong> Majukan dan bulatkan kedua bibir seperti hendak bersiul atau mengucapkan huruf <em>"U"</em> singkat sebelum masuk ke vokal berikutnya.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4 flex-grow" id="w-words-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Column 2: The /h/ Sound -->
+        <div class="bg-white rounded-2xl border-2 border-teal-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-teal-50 p-6 border-b border-teal-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-lg bg-teal-600 text-white font-display font-bold text-sm">GROUP 2: /h/ SOUND</span>
+              <span class="text-2xl" title="Breathy Exhale">😮‍💨🍃</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-coffee-900">Who • How</h3>
+            <div class="mt-3 p-3.5 bg-white rounded-xl border border-teal-200 flex items-start gap-3">
+              <i class="fa-solid fa-wind text-teal-600 mt-1"></i>
+              <p class="text-xs sm:text-sm text-coffee-800">
+                <strong>Posisi Mulut:</strong> Bibir rileks (jangan dimajukan di awal). Hembuskan napas hangat dari tenggorokan seperti saat mengembuskan uap ke kaca kacamata.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-4 flex-grow" id="h-words-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: INTERACTIVE LISTEN & IDENTIFY MINI-QUIZ        -->
+    <!-- ========================================================= -->
+    <section id="section-quiz" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-coffee-200 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-coffee-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Ear Training Challenge</span>
+            <h2 class="font-display text-2xl font-bold text-coffee-900">Listen & Identify Minimal Pairs</h2>
+            <p class="text-sm text-coffee-600 mt-1">Klik tombol dengarkan, lalu pilih kata atau pertanyaan HR yang diucapkan speaker.</p>
+          </div>
+          <div class="bg-coffee-900 text-white px-4 py-2.5 rounded-xl text-center">
+            <span class="text-xs text-coffee-300 block">Score</span>
+            <span id="quiz-score" class="font-display font-bold text-xl text-amber-400">0 / 0</span>
+          </div>
+        </div>
+
+        <!-- Quiz Play Area -->
+        <div class="py-8 text-center space-y-6">
+          <div class="inline-flex flex-col items-center">
+            <span id="quiz-progress" class="text-xs font-semibold text-coffee-500 mb-3">Question 1 of 6</span>
+            <div class="flex items-center gap-3">
+              <button onclick="playQuizAudio(1.0)" class="px-6 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold shadow-lg shadow-amber-500/30 transition-all flex items-center gap-3 text-base">
+                <i class="fa-solid fa-volume-high text-xl"></i> Play Normal (1.0x)
+              </button>
+              <button onclick="playQuizAudio(0.65)" class="px-4 py-4 rounded-2xl bg-coffee-100 hover:bg-coffee-200 active:scale-95 text-coffee-800 font-semibold transition-all flex items-center gap-2 text-sm" title="Listen Slowly">
+                <i class="fa-solid fa-gauge-simple-low"></i> 0.65x
+              </button>
+            </div>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto pt-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="quiz-feedback" class="hidden max-w-xl mx-auto p-4 rounded-xl text-sm font-medium text-left"></div>
+
+          <!-- Next Button -->
+          <div class="pt-2">
+            <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-coffee-900 hover:bg-coffee-800 text-white font-semibold text-sm transition-all">
+              Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: HR INTERVIEW 5W+1H PRONUNCIATION & VOICE CHECK -->
+    <!-- ========================================================= -->
+    <section id="section-drill" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-coffee-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-coffee-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Roleplay Simulation Prep</span>
+            <h2 class="font-display text-2xl font-bold text-coffee-900">5W+1H HR Interview Sentence Drill</h2>
+            <p class="text-sm text-coffee-600 mt-1">Dengarkan contoh pertanyaan wawancara untuk kandidat Alex Pratama, lalu uji pengucapanmu dengan mikrofon!</p>
+          </div>
+          <div id="mic-status-badge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-coffee-100 text-coffee-800 text-xs font-semibold">
+            <i class="fa-solid fa-microphone text-amber-600"></i> Mic Ready
+          </div>
+        </div>
+
+        <!-- Drill Cards Grid -->
+        <div id="drill-cards" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-coffee-200 py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-coffee-600">
+      <p>Tailored English Coaching Module for <strong>Mr. Width</strong> • HR Communication Mastery</p>
+      <p><i class="fa-solid fa-mug-saucer text-amber-600 mr-1"></i> Take a sip of coffee, relax, and speak with confidence!</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS
+    // =========================================================================
+    const wWords = [
+      {
+        word: "What",
+        phonetic: "/wɒt/ atau /wʌt/",
+        tip: "Bulatkan bibir → buka cepat menjadi 'wat'. Jangan terdengar seperti 'hwat'.",
+        sample: "What was your biggest achievement in your previous role?"
+      },
+      {
+        word: "Where",
+        phonetic: "/weər/",
+        tip: "Mulai dengan bibir bulat, akhiri dengan bunyi 'r' ringan di ujung lidah.",
+        sample: "Where do you see your contribution fitting best in our team?"
+      },
+      {
+        word: "When",
+        phonetic: "/wen/",
+        tip: "Singkat dan tegas: 'wen'. Pastikan ujung lidah menyentuh langit-langit untuk 'n'.",
+        sample: "When was the last time you missed a tight deadline?"
+      },
+      {
+        word: "Why",
+        phonetic: "/waɪ/",
+        tip: "Bibir bulat lalu melebar ke bunyi 'ai' yang jelas.",
+        sample: "Why did you decide to leave your current company?"
+      }
+    ];
+
+    const hWords = [
+      {
+        word: "Who",
+        phonetic: "/huː/",
+        tip: "HURUF 'W' HILANG! Langsung hembuskan 'H' + vokal 'U' panjang ('huuu').",
+        sample: "Who did you collaborate with to solve that budget conflict?"
+      },
+      {
+        word: "How",
+        phonetic: "/haʊ/",
+        tip: "Hembuskan 'H' lembut dari tenggorokan + 'au' ('hau'). Jangan tertukar dengan 'Who'!",
+        sample: "How did you increase social media engagement by 150%?"
+      },
+      {
+        word: "Who vs. How",
+        phonetic: "/huː/ vs. /haʊ/",
+        tip: "Latih kontras cepat: 'Who' (bibir maju di akhir) vs 'How' (mulut terbuka lebar lalu menutup).",
+        sample: "Who handled the ads, and how did you measure the results?"
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        prompt: "Who handled the project?",
+        options: ["Who handled the project?", "How handled the project?"],
+        correct: 0,
+        explanation: "Terdengar bunyi /huː/ (Who - siapa) yang menanyakan orang yang bertanggung jawab."
+      },
+      {
+        prompt: "How did you solve the conflict?",
+        options: ["Who did you solve the conflict?", "How did you solve the conflict?"],
+        correct: 1,
+        explanation: "Terdengar bunyi /haʊ/ (How - bagaimana) yang menanyakan cara penyelesaian."
+      },
+      {
+        prompt: "Where were you working in 2024?",
+        options: ["Where were you working in 2024?", "Why were you working in 2024?"],
+        correct: 0,
+        explanation: "Kata 'Where' (/weər/) memiliki vokal 'e' sebelum bunyi 'r', berbeda dengan 'Why' (/waɪ/)."
+      },
+      {
+        prompt: "Why did you resign from PT Maju Bersama?",
+        options: ["High did you resign from PT Maju Bersama?", "Why did you resign from PT Maju Bersama?"],
+        correct: 1,
+        explanation: "Diawali bunyi bibir membulat /w/ ('Why'), bukan hembusan napas /h/ ('High')."
+      },
+      {
+        prompt: "What was your main responsibility?",
+        options: ["What was your main responsibility?", "Hot was your main responsibility?"],
+        correct: 0,
+        explanation: "Bunyi /w/ di awal 'What' membutuhkan posisi bibir membulat terlebih dahulu."
+      },
+      {
+        prompt: "When can you start joining our team?",
+        options: ["Who can you start joining our team?", "When can you start joining our team?"],
+        correct: 1,
+        explanation: "'When' (/wen/) diawali bunyi /w/ dan diakhiri konsonan /n/."
+      }
+    ];
+
+    const drillItems = [
+      {
+        tag: "WHAT",
+        badgeColor: "bg-amber-100 text-amber-800",
+        phoneticHighlight: "What /wɒt/",
+        sentence: "What was your biggest achievement in your previous role?",
+        focus: "Pastikan bunyi /w/ bulat di 'What' dan 'was'."
+      },
+      {
+        tag: "WHY",
+        badgeColor: "bg-amber-100 text-amber-800",
+        phoneticHighlight: "Why /waɪ/",
+        sentence: "Why did you decide to leave your current company?",
+        focus: "Tekankan kata 'Why' dengan intonasi turun-naik yang tegas."
+      },
+      {
+        tag: "WHEN",
+        badgeColor: "bg-amber-100 text-amber-800",
+        phoneticHighlight: "When /wen/",
+        sentence: "When did you face a tight deadline at work?",
+        focus: "Jaga tempo tetap tenang; sambungkan 'did you' secara natural."
+      },
+      {
+        tag: "WHERE",
+        badgeColor: "bg-amber-100 text-amber-800",
+        phoneticHighlight: "Where /weər/",
+        sentence: "Where do you see yourself growing in our organization?",
+        focus: "Ucapkan 'Where' dengan jelas sebelum 'do you'."
+      },
+      {
+        tag: "WHO",
+        badgeColor: "bg-teal-100 text-teal-800",
+        phoneticHighlight: "Who /huː/ (Silent W!)",
+        sentence: "Who did you collaborate with during that campaign?",
+        focus: "Ingat: baca 'Huuu', jangan ada bunyi 'W' sama sekali."
+      },
+      {
+        tag: "HOW",
+        badgeColor: "bg-teal-100 text-teal-800",
+        phoneticHighlight: "How /haʊ/",
+        sentence: "How did you handle disagreements with the sales manager?",
+        focus: "Mulai dengan hembusan /h/ yang jelas di kata 'How' dan 'handle'."
+      }
+    ];
+
+    // =========================================================================
+    // SPEECH SYNTHESIS (TEXT-TO-SPEECH)
+    // =========================================================================
+    let availableVoices = [];
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('en'));
+      const select = document.getElementById('voice-select');
+      if (!select) return;
+
+      select.innerHTML = '';
+      if (availableVoices.length === 0) {
+        select.innerHTML = '<option value="">Standard English Voice</option>';
+        return;
+      }
+
+      availableVoices.forEach((voice, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${voice.name} (${voice.lang})`;
+        if (voice.lang === 'en-US' || voice.lang === 'en-GB') {
+          opt.selected = true;
+        }
+        select.appendChild(opt);
+      });
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    }
+
+    function speakText(text, rate = 1.0) {
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast("Browser tidak mendukung audio TTS. Coba gunakan Chrome atau Edge.", "error");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = rate;
+
+        const select = document.getElementById('voice-select');
+        if (select && select.value !== '' && availableVoices[select.value]) {
+          utterance.voice = availableVoices[select.value];
+        }
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal memutar audio pengucapan.", "error");
+      }
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function renderGuideCards() {
+      const wContainer = document.getElementById('w-words-list');
+      const hContainer = document.getElementById('h-words-list');
+
+      wContainer.innerHTML = wWords.map(item => createWordCardHTML(item, 'amber')).join('');
+      hContainer.innerHTML = hWords.map(item => createWordCardHTML(item, 'teal')).join('');
+    }
+
+    function createWordCardHTML(item, colorTheme) {
+      const btnBg = colorTheme === 'amber' ? 'bg-amber-500 hover:bg-amber-600' : 'bg-teal-600 hover:bg-teal-700';
+      const badgeText = colorTheme === 'amber' ? 'text-amber-700 bg-amber-50 border-amber-200' : 'text-teal-700 bg-teal-50 border-teal-200';
+
+      return `
+        <div class="p-4 rounded-xl bg-coffee-50 border border-coffee-200 hover:border-coffee-300 transition-all space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-display font-bold text-lg text-coffee-900">${item.word}</span>
+              <span class="ml-2 px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold border ${badgeText}">${item.phonetic}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="speakText('${item.word}', 1.0)" class="px-3 py-1.5 rounded-lg ${btnBg} text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5" title="Normal Speed">
+                <i class="fa-solid fa-volume-high"></i> Word
+              </button>
+              <button onclick="speakText('${item.word}', 0.6)" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-coffee-100 text-coffee-800 border border-coffee-300 text-xs font-semibold transition-all" title="Slow Speed">
+                0.6x
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-coffee-700 leading-relaxed">${item.tip}</p>
+          <div class="pt-2 border-t border-coffee-200/70 flex items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm font-medium text-coffee-900 italic">"${item.sample}"</p>
+            <button onclick="speakText('${item.sample.replace(/'/g, "\\'")}', 0.95)" class="shrink-0 w-8 h-8 rounded-lg bg-white hover:bg-coffee-100 border border-coffee-300 text-coffee-800 flex items-center justify-center transition-all" title="Listen to HR Sentence">
+              <i class="fa-solid fa-play text-xs"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SECTION 2: QUIZ LOGIC
+    // =========================================================================
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[currentQuizIndex];
+      quizAnswered = false;
+
+      document.getElementById('quiz-progress').textContent = `Question ${currentQuizIndex + 1} of ${quizQuestions.length}`;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="selectQuizOption(${idx})" id="quiz-opt-${idx}" class="p-4 rounded-xl border-2 border-coffee-200 bg-coffee-50 hover:bg-white hover:border-amber-400 text-left font-semibold text-coffee-900 text-sm sm:text-base transition-all flex items-center justify-between gap-3">
+          <span>${opt}</span>
+          <i class="fa-regular fa-circle text-coffee-400"></i>
+        </button>
+      `).join('');
+    }
+
+    function playQuizAudio(rate = 1.0) {
+      const q = quizQuestions[currentQuizIndex];
+      speakText(q.prompt, rate);
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = quizQuestions[currentQuizIndex];
+      const isCorrect = selectedIdx === q.correct;
+
+      if (isCorrect) {
+        quizScore++;
+      }
+      document.getElementById('quiz-score').textContent = `${quizScore} / ${currentQuizIndex + 1}`;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`quiz-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === q.correct) {
+          btn.className = "p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left font-bold text-emerald-900 text-sm sm:text-base flex items-center justify-between gap-3";
+          btn.innerHTML = `<span>${q.options[idx]}</span><i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+        } else if (idx === selectedIdx) {
+          btn.className = "p-4 rounded-xl border-2 border-rose-400 bg-rose-50 text-left font-semibold text-rose-900 text-sm sm:text-base flex items-center justify-between gap-3";
+          btn.innerHTML = `<span>${q.options[idx]}</span><i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.remove('hidden');
+      feedback.className = isCorrect
+        ? "max-w-xl mx-auto p-4 rounded-xl text-sm font-medium text-left bg-emerald-50 border border-emerald-200 text-emerald-900"
+        : "max-w-xl mx-auto p-4 rounded-xl text-sm font-medium text-left bg-amber-50 border border-amber-200 text-amber-900";
+      feedback.innerHTML = `<strong>${isCorrect ? 'Tepat sekali, Mr. Width!' : 'Hampir tepat!'}</strong> ${q.explanation}`;
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.innerHTML = currentQuizIndex < quizQuestions.length - 1
+        ? `Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>`
+        : `Restart Quiz <i class="fa-solid fa-rotate-right ml-1.5"></i>`;
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIndex < quizQuestions.length - 1) {
+        currentQuizIndex++;
+      } else {
+        currentQuizIndex = 0;
+        quizScore = 0;
+        document.getElementById('quiz-score').textContent = `0 / 0`;
+      }
+      renderQuizQuestion();
+      playQuizAudio(1.0);
+    }
+
+    // =========================================================================
+    // SECTION 3: SPEECH RECOGNITION DRILL
+    // =========================================================================
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let activeRecognition = null;
+
+    function renderDrillCards() {
+      const container = document.getElementById('drill-cards');
+      container.innerHTML = drillItems.map((item, index) => `
+        <div class="p-5 rounded-2xl bg-coffee-50 border border-coffee-200 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg text-xs font-extrabold tracking-wide ${item.badgeColor}">${item.tag}</span>
+              <span class="text-xs font-mono font-semibold text-coffee-600">${item.phoneticHighlight}</span>
+            </div>
+            <p class="font-display font-bold text-base sm:text-lg text-coffee-900 leading-snug">
+              "${item.sentence}"
+            </p>
+            <p class="text-xs text-coffee-600"><i class="fa-solid fa-bullseye text-amber-600 mr-1"></i> ${item.focus}</p>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-coffee-200">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="speakText('${item.sentence.replace(/'/g, "\\'")}', 0.95)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-coffee-100 border border-coffee-300 text-coffee-900 text-xs font-semibold transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-volume-high text-amber-600"></i> Listen Example
+              </button>
+              <button onclick="startVoiceCheck(${index})" id="mic-btn-${index}" class="px-4 py-2 rounded-xl bg-coffee-900 hover:bg-coffee-800 text-white text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-microphone text-amber-400"></i> Test My Voice
+              </button>
+            </div>
+
+            <!-- Live Transcript Result -->
+            <div id="drill-result-${index}" class="hidden p-3 rounded-xl bg-white border border-coffee-200 text-xs space-y-1">
+              <span class="text-coffee-500 font-semibold block">What the system heard:</span>
+              <p id="drill-transcript-${index}" class="font-medium text-coffee-900 italic"></p>
+              <p id="drill-score-${index}" class="font-bold pt-1"></p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      if (!SpeechRecognition) {
+        const badge = document.getElementById('mic-status-badge');
+        badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Voice Check works best in Chrome/Edge`;
+      }
+    }
+
+    function startVoiceCheck(index) {
+      if (!SpeechRecognition) {
+        showToast("Browser ini belum mendukung pengenalan suara otomatis. Silakan praktik langsung dengan Teacher saat sesi Zoom!", "info");
+        return;
+      }
+
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch (e) {}
+      }
+
+      const btn = document.getElementById(`mic-btn-${index}`);
+      const resultBox = document.getElementById(`drill-result-${index}`);
+      const transcriptEl = document.getElementById(`drill-transcript-${index}`);
+      const scoreEl = document.getElementById(`drill-score-${index}`);
+
+      const recognition = new SpeechRecognition();
+      activeRecognition = recognition;
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      btn.innerHTML = `<i class="fa-solid fa-circle-dot animate-ping text-rose-400"></i> Listening... Speak now!`;
+      btn.classList.add('bg-rose-700');
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        const target = drillItems[index].sentence;
+
+        resultBox.classList.remove('hidden');
+        transcriptEl.textContent = `"${spoken}"`;
+
+        const similarity = calculateWordMatch(target, spoken);
+        if (similarity >= 80) {
+          scoreEl.className = "font-bold pt-1 text-emerald-700";
+          scoreEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Mantap! Pelafalan sangat jelas (${similarity}% match).`;
+        } else if (similarity >= 50) {
+          scoreEl.className = "font-bold pt-1 text-amber-700";
+          scoreEl.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Bagus! Coba ulangi lebih perlahan & tegas (${similarity}% match).`;
+        } else {
+          scoreEl.className = "font-bold pt-1 text-rose-700";
+          scoreEl.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Yuk coba lagi, perhatikan kata pertama (${drillItems[index].tag}).`;
+        }
+      };
+
+      recognition.onerror = (event) => {
+        showToast("Mikrofon tidak menangkap suara atau izin ditolak. Pastikan mic aktif ya!", "error");
+      };
+
+      recognition.onend = () => {
+        btn.innerHTML = `<i class="fa-solid fa-microphone text-amber-400"></i> Test My Voice`;
+        btn.classList.remove('bg-rose-700');
+      };
+
+      try {
+        recognition.start();
+      } catch (err) {
+        showToast("Tidak dapat memulai mikrofon.", "error");
+      }
+    }
+
+    function calculateWordMatch(targetStr, spokenStr) {
+      const clean = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim().split(/\s+/);
+      const targetWords = clean(targetStr);
+      const spokenWords = clean(spokenStr);
+      if (targetWords.length === 0) return 0;
+
+      let matches = 0;
+      targetWords.forEach(w => {
+        if (spokenWords.includes(w)) matches++;
+      });
+      return Math.round((matches / targetWords.length) * 100);
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION & TOAST UTILITY
+    // =========================================================================
+    function switchTab(tabName) {
+      ['guide', 'quiz', 'drill'].forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.className = "tab-btn active flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-amber-500 text-white shadow";
+        } else {
+          sec.classList.add('hidden');
+          btn.className = "tab-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all text-coffee-200 hover:text-white";
+        }
+      });
+    }
+
+    let toastTimeout;
+    function showToast(message, type = "info") {
+      const box = document.getElementById('toast-box');
+      const msgEl = document.getElementById('toast-msg');
+      const iconEl = document.getElementById('toast-icon');
+
+      msgEl.textContent = message;
+      iconEl.className = type === "error"
+        ? "fa-solid fa-circle-exclamation text-rose-400 text-lg"
+        : "fa-solid fa-circle-info text-amber-400 text-lg";
+
+      box.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 4000);
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGuideCards();
+      renderQuizQuestion();
+      renderDrillCards();
+    });
+  </script>
+</body>
+</html>
